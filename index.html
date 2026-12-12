@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -12,10 +13,18 @@ body{
   background:linear-gradient(145deg,#082e50,#0891b2);
   color:white;
   text-align:center;
+  min-height:100vh;
 }
-header{padding:20px;}
-h1{letter-spacing:5px;margin:10px;}
-p{line-height:1.8;}
+header{
+  padding:20px;
+}
+h1{
+  letter-spacing:5px;
+  margin:10px;
+}
+p{
+  line-height:1.8;
+}
 iframe{
   width:96%;
   height:75vh;
@@ -23,24 +32,38 @@ iframe{
   border-radius:12px;
   background:white;
 }
-footer{padding:15px;}
+footer{
+  padding:15px;
+}
 </style>
 </head>
 <body>
+
 <header>
 <h1>MAXON</h1>
 <div>CONTRACTING COMPANY</div>
-<p>نظام البطاقات التعريفية<br>
-Employee Identification System</p>
+<p>
+نظام البطاقات التعريفية
+<br>
+Employee Identification System
+</p>
 </header>
+
 <div id="viewer"></div>
-<footer>السلامة أولاً | SAFETY FIRST</footer>
+
+<footer>
+السلامة أولاً | SAFETY FIRST
+</footer>
+
 <script>
 const id = new URLSearchParams(location.search).get("id");
+
 const files = {
-  "003":"19320a6wrJBqb47MYPiK_tCfrEn967_Nu"
+  "003":"16eqWbEZ0Pf4EZ-NoMPGBiN7kNIPYUnh2"
 };
+
 const viewer = document.getElementById("viewer");
+
 if(Object.hasOwn(files,id)){
   const frame = document.createElement("iframe");
   frame.src = "https://drive.google.com/file/d/"
@@ -51,5 +74,6 @@ if(Object.hasOwn(files,id)){
   viewer.textContent = "يرجى مسح QR البطاقة التعريفية";
 }
 </script>
+
 </body>
 </html>
