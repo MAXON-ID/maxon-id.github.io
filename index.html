@@ -7,33 +7,35 @@
 <meta name="robots" content="noindex,nofollow">
 <title>MAXON ID</title>
 <style>
+*{box-sizing:border-box}
 body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:linear-gradient(145deg,#082e50,#0891b2);
-  color:white;
-  text-align:center;
-  min-height:100vh;
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(145deg,#082e50,#0891b2);
+ color:white;
+ text-align:center;
+ min-height:100vh;
 }
-header{
-  padding:20px;
-}
-h1{
-  letter-spacing:5px;
-  margin:10px;
-}
-p{
-  line-height:1.8;
-}
+header{padding:15px}
+h1{letter-spacing:5px;margin:8px}
+p{line-height:1.6}
 iframe{
-  width:96%;
-  height:75vh;
-  border:0;
-  border-radius:12px;
-  background:white;
+ width:98%;
+ height:78vh;
+ border:0;
+ border-radius:12px;
+ background:white;
 }
-footer{
-  padding:15px;
+footer{padding:15px;font-weight:bold}
+a{
+ display:inline-block;
+ padding:10px 20px;
+ margin:8px;
+ background:white;
+ color:#082e50;
+ border-radius:8px;
+ text-decoration:none;
+ font-weight:bold;
 }
 </style>
 </head>
@@ -42,36 +44,46 @@ footer{
 <header>
 <h1>MAXON</h1>
 <div>CONTRACTING COMPANY</div>
-<p>
-نظام البطاقات التعريفية
-<br>
-Employee Identification System
-</p>
+<p>نظام البطاقات التعريفية<br>
+Employee Identification System</p>
 </header>
 
 <div id="viewer"></div>
+<div id="actions"></div>
 
 <footer>
 السلامة أولاً | SAFETY FIRST
 </footer>
 
 <script>
-const id = new URLSearchParams(location.search).get("id");
-
 const files = {
-  "003":"16eqWbEZ0Pf4EZ-NoMPGBiN7kNIPYUnh2"
+ "001":"1oO-KhjF_MWfYeejR7o9u7QTaMJqXtRkf",
+ "002":"1h1Nbrq7-HUMgCdH1iBrQ8LmNS8zBxUGl",
+ "003":"16eqWbEZ0Pf4EZ-NoMPGBiN7kNIPYUnh2",
+ "004":"1efbQIgfWnpnqEtVMTc-IKLM38j4YjQX9",
+ "005":"1ArNuOvK75R0X5ba9Wc45KnkJwx2vEzj8",
+ "006":"19320a6wrJBqb47MYPiK_tCfrEn967_Nu",
+ "007":"10YbkJPDLWWu8ZardTm_RJLaUB-n3RjFN"
 };
 
+const id = new URLSearchParams(location.search).get("id");
 const viewer = document.getElementById("viewer");
 
 if(Object.hasOwn(files,id)){
-  const frame = document.createElement("iframe");
-  frame.src = "https://drive.google.com/file/d/"
-    + files[id] + "/preview";
-  frame.title = "Employee Safety Passport";
-  viewer.appendChild(frame);
+ const base = "https://drive.google.com/file/d/" + files[id];
+ const frame = document.createElement("iframe");
+ frame.src = base + "/preview";
+ frame.title = "MAXON ID";
+ viewer.appendChild(frame);
+
+ const link = document.createElement("a");
+ link.href = base + "/view";
+ link.target = "_blank";
+ link.rel = "noopener noreferrer";
+ link.textContent = "فتح الملف بالكامل | Open PDF";
+ document.getElementById("actions").appendChild(link);
 }else{
-  viewer.textContent = "يرجى مسح QR البطاقة التعريفية";
+ viewer.textContent = "يرجى مسح QR البطاقة التعريفية";
 }
 </script>
 
